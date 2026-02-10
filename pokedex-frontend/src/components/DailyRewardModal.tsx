@@ -105,11 +105,6 @@ export default function DailyRewardModal({ user, onClose, apiUrl }: Props) {
               alt={reward.name}
             />
             <h3 className="text-3xl font-black uppercase mb-4">{reward.name}</h3>
-            {reward.isShiny && (
-              <span className="bg-yellow-400 text-black px-3 py-1 rounded font-bold text-xs border border-black">
-                ✨ {t.shiny} ✨
-              </span>
-            )}
             <button onClick={onClose} className="mt-6 bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-700 transition-colors">
               {t.saveToCollection}
             </button>

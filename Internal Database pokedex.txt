@@ -1,9 +1,0 @@
-Internal Database
-postgresql://pokedex_db_x7hw_user:ggnSlfJ9eyucZh3sIv0MzxNWS8SQynMx@dpg-d60mn14hg0os73f2bjq0-a/pokedex_db_x7hw
-
-External Database:
-postgresql://pokedex_db_x7hw_user:ggnSlfJ9eyucZh3sIv0MzxNWS8SQynMx@dpg-d60mn14hg0os73f2bjq0-a.virginia-postgres.render.com/pokedex_db_x7hw
-
-Link para frontend:
-
-https://pokedex-backend-6zqs.onrender.com
