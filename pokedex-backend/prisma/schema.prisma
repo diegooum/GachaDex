@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  isActive  Boolean  @default(true)
+  roles     String[] @default(["user"])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favorites  Pokemon[]
+  teams      Team[]
+  collection UserCollection[]
+}
+
+model Pokemon {
+  id        Int      @id
+  name      String
+  image     String?
+  types     String[]
+  hp        Int      @default(0)
+  attack    Int      @default(0)
+  defense   Int      @default(0)
+  spAttack  Int      @default(0)
+  spDefense Int      @default(0)
+  speed     Int      @default(0)
+
+  likedBy       User[]
+  teamMembers   TeamMember[]
+  inCollections UserCollection[]
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId  String
+  user    User         @relation(fields: [userId], references: [id])
+  members TeamMember[]
+}
+
+model TeamMember {
+  id String @id @default(uuid())
+
+  teamId String
+  team   Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  pokemonId Int
+  pokemon   Pokemon @relation(fields: [pokemonId], references: [id])
+
+  isShiny Boolean @default(false)
+
+  nickname String?
+  ability  String?
+  nature   String?
+  heldItem String?
+  move1    String?
+  move2    String?
+  move3    String?
+  move4    String?
+  order    Int     @default(0)
+
+  @@index([teamId])
+}
+
+model UserCollection {
+  id String @id @default(uuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  pokemonId Int
+  pokemon   Pokemon @relation(fields: [pokemonId], references: [id])
+
+  isShiny    Boolean  @default(false)
+  obtainedAt DateTime @default(now())
+  source     String
+}
