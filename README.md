@@ -13,12 +13,11 @@ The goal was to simulate a real-world production environment, solving complex en
 ### ✨ Key Features
 
 * **🛡️ Secure Authentication:** Robust Login/Register system using **JWT (JSON Web Tokens)**, Bcrypt hashing, and protected routes.
-* **🧬 Recursive Evolution Engine:** Custom algorithm (DFS) to visualize complex, branched evolution chains (e.g., *Ralts*, *Eevee*) in a structured column layout, solving the "flat list" display issue.
+* **🧬 Recursive Evolution Engine:** Custom algorithm (DFS) to visualize complex, branched evolution chains (e.g., *Ralts*, *Eevee*) in a structured column layout.
 * **🎲 Gacha Gamification (RNG):** Daily reward system with calculated probabilities for drops, including a rare **Shiny** mechanic.
 * **📊 Team Analysis & Showdown:**
     * Real-time **Radar Charts** for stat balancing.
     * **Export to Showdown:** Generates competitive-ready text formats.
-    * Type coverage analysis and warnings.
 * **🧠 Smart Recommendations:** Implements a **K-Nearest Neighbors (KNN)** approach to suggest similar Pokémon based on base stats.
 * **🎨 Retro Mode:** A toggle to switch the entire UI between HD official artwork and 8-bit pixel sprites.
 
@@ -38,26 +37,34 @@ The goal was to simulate a real-world production environment, solving complex en
 * **Visualization:** Recharts (Radar/Spider charts)
 * **HTTP Client:** Axios
 
-## 📸 Screenshots & Engineering Highlights
+## 📸 Screenshots & User Flow
 
-### 1. The Gacha Mechanic (Gamification & RNG)
-*Logic: The backend calculates daily probabilities to determine if a Pokémon is Shiny.*
+### 1. Authentication & Dashboard
+*Secure entry point and main dashboard management.*
 
-| **Step 1: The Daily Loot Box** | **Step 2: The Reward (Shiny Logic)** |
+| **Login / Register (JWT)** | **Main Dashboard** |
 |:---:|:---:|
-| ![Daily Gift](./screenshots/gacha-regalo.png) | ![Shiny Capture](./screenshots/shiny-capturado.png) |
-| *Users receive a daily sealed box* | *Result: A Shiny Charizard (Black Variant)* |
+| ![Login](./screenshots/inicio-sesion.png) | ![Home](./screenshots/pagina-inicio.png) |
+| *Secure Authentication* | *Team Management Interface* |
 
 ### 2. Data Visualization (Standard vs. Recursive)
-*Logic: Handling linear vs. branched data structures.*
+*Handling linear vs. complex branched data structures.*
 
 | **Standard Detail View** | **Recursive Evolution Tree** |
 |:---:|:---:|
 | ![Standard View](./screenshots/vista-pokemon.png) | ![Evolution Tree](./screenshots/vista-pokemon-arbol.png) |
 | *Standard display (Lucario)* | *Complex Branching Logic (Ralts)* |
 
-### 3. Simulation & Management
-*Logic: Real-time math calculations and data persistence.*
+### 3. The Gacha Mechanic (Gamification & RNG)
+*The backend calculates daily probabilities to determine if a Pokémon is Shiny.*
+
+| **Step 1: The Daily Loot Box** | **Step 2: The Reward (Shiny Logic)** |
+|:---:|:---:|
+| ![Daily Gift](./screenshots/gacha-regalo.png) | ![Shiny Capture](./screenshots/shiny-capturado.png) |
+| *Users receive a daily sealed box* | *Result: A Shiny Charizard (Black Variant)* |
+
+### 4. Simulation & Analytics
+*Real-time math calculations and user stats.*
 
 | **Battle Simulator** | **Trainer Profile** |
 |:---:|:---:|
@@ -66,7 +73,7 @@ The goal was to simulate a real-world production environment, solving complex en
 
 ## 🚀 Getting Started
 
-This project is designed to run locally for development and testing purposes.
+This project is designed to run locally.
 
 ### Prerequisites
 * Node.js (v18+)
@@ -77,7 +84,7 @@ This project is designed to run locally for development and testing purposes.
 
 1.  **Clone the repository**
     ```bash
-    git clone [https://github.com/diegooum/GachaDex.git](https://github.com/YOUR_GITHUB_USER/GachaDex.git)
+    git clone [https://github.com/diegooum/GachaDex.git](https://github.com/diegooum/GachaDex.git)
     cd GachaDex
     ```
 
@@ -85,7 +92,7 @@ This project is designed to run locally for development and testing purposes.
     ```bash
     cd pokedex-backend
     npm install
-    # Configure your .env file with DATABASE_URL
+    # Configure .env
     npx prisma migrate dev
     npm run start:dev
     ```
@@ -96,9 +103,6 @@ This project is designed to run locally for development and testing purposes.
     npm install
     npm run dev
     ```
-
-4.  **Access the App**
-    Open `http://localhost:5173` in your browser.
 
 ## 👤 Author
 
