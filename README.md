@@ -2,25 +2,25 @@
 
 ![Project Banner](./screenshots/pagina-inicio.png)
 
-> **Note:** This project was developed for educational purposes to demonstrate Fullstack capabilities, complex data handling, and architectural patterns using NestJS and React.
+> **Note:** This project was developed as a personal "Learning by Doing" challenge to master Fullstack architecture, complex algorithms, and secure authentication using NestJS and React.
 
 ## 📖 About The Project
 
-**GachaDex** is not just a Pokédex; it's a comprehensive platform for Pokémon trainers. It combines data management with gamification elements and competitive analysis tools.
+**GachaDex** is a comprehensive platform for Pokémon trainers that bridges the gap between a game and a management tool.
 
-The goal of this project was to bridge the gap between a fun user experience and complex backend logic, implementing features like **Recursive Evolution Trees**, **KNN Algorithms for recommendations**, and **Secure Authentication**.
+The goal was to simulate a real-world production environment, solving complex engineering problems such as **Recursive Data Structures** for evolution trees, **RNG logic** for gacha mechanics, and **JWT Authentication** for user security.
 
 ### ✨ Key Features
 
-* **🛡️ Secure Authentication:** Full Login/Register system using **JWT (JSON Web Tokens)** and password hashing (bcrypt).
-* **🧬 Advanced Evolution Tree:** Custom **recursive algorithm** to visualize complex, branched evolution chains (e.g., Eevee, Ralts) in a structured column layout.
-* **📊 Team Analysis & Builder:**
-    * Create and manage teams of 6 Pokémon.
+* **🛡️ Secure Authentication:** Robust Login/Register system using **JWT (JSON Web Tokens)**, Bcrypt hashing, and protected routes.
+* **🧬 Recursive Evolution Engine:** Custom algorithm (DFS) to visualize complex, branched evolution chains (e.g., *Ralts*, *Eevee*) in a structured column layout, solving the "flat list" display issue.
+* **🎲 Gacha Gamification (RNG):** Daily reward system with calculated probabilities for drops, including a rare **Shiny** mechanic.
+* **📊 Team Analysis & Showdown:**
     * Real-time **Radar Charts** for stat balancing.
-    * **Showdown Export:** Generates text compatible with Pokémon Showdown.
-* **🎲 Gacha Gamification:** Daily reward system with RNG (Random Number Generation) logic, including **Shiny odds**.
-* **🧠 Smart Recommendations:** Uses a **K-Nearest Neighbors (KNN)** approach to suggest similar Pokémon based on base stats.
-* **🎨 Retro Mode:** A toggle to switch between HD artwork and 8-bit pixel sprites.
+    * **Export to Showdown:** Generates competitive-ready text formats.
+    * Type coverage analysis and warnings.
+* **🧠 Smart Recommendations:** Implements a **K-Nearest Neighbors (KNN)** approach to suggest similar Pokémon based on base stats.
+* **🎨 Retro Mode:** A toggle to switch the entire UI between HD official artwork and 8-bit pixel sprites.
 
 ## 🛠️ Tech Stack
 
@@ -29,47 +29,49 @@ The goal of this project was to bridge the gap between a fun user experience and
 * **Language:** TypeScript
 * **Database:** PostgreSQL
 * **ORM:** Prisma
-* **Authentication:** Passport-JWT
-* **API:** RESTful Architecture
+* **Architecture:** Modular REST API
 
 ### Frontend
 * **Library:** React.js (Vite)
 * **Styling:** TailwindCSS
 * **State Management:** React Hooks
-* **Visualization:** Recharts (for Radar/Spider charts)
+* **Visualization:** Recharts (Radar/Spider charts)
 * **HTTP Client:** Axios
 
-## 📂 Architecture Highlights
+## 📸 Screenshots & Engineering Highlights
 
-### 1. The Recursive Evolution Problem
-Handling Pokémon like *Eevee* (8 possible evolutions) or *Ralts* (branched evolution) required a non-linear approach.
-* **Solution:** Implemented a recursive Depth-First Search (DFS) parser in the frontend to organize evolutions into visual "stages" or columns, rather than a flat list.
+### 1. The Gacha Mechanic (Gamification & RNG)
+*Logic: The backend calculates daily probabilities to determine if a Pokémon is Shiny.*
 
-### 2. Team Analysis Algorithm
-The backend calculates the synergy of a team by aggregating type weaknesses/strengths and base stats.
-* **MVP Calculation:** Determines the "Most Valuable Pokémon" based on total base stats.
-* **Type Coverage:** Warns the user if the team shares too many common weaknesses (e.g., "3 Pokémon are weak to Fire").
-
-## 📸 Screenshots
-
-| Dashboard & Gacha | Recursive Evolution Tree |
+| **Step 1: The Daily Loot Box** | **Step 2: The Reward (Shiny Logic)** |
 |:---:|:---:|
-| ![Gacha](./screenshots/gacha-regalo.png) | ![Evolution](./screenshots/vista-pokemon-arbol.png) |
-| *Daily Shiny System* | *Complex Branching Logic* |
+| ![Daily Gift](./screenshots/gacha-regalo.png) | ![Shiny Capture](./screenshots/shiny-capturado.png) |
+| *Users receive a daily sealed box* | *Result: A Shiny Charizard (Black Variant)* |
 
-| Battle Simulator | Team Analysis |
+### 2. Data Visualization (Standard vs. Recursive)
+*Logic: Handling linear vs. branched data structures.*
+
+| **Standard Detail View** | **Recursive Evolution Tree** |
+|:---:|:---:|
+| ![Standard View](./screenshots/vista-pokemon.png) | ![Evolution Tree](./screenshots/vista-pokemon-arbol.png) |
+| *Standard display (Lucario)* | *Complex Branching Logic (Ralts)* |
+
+### 3. Simulation & Management
+*Logic: Real-time math calculations and data persistence.*
+
+| **Battle Simulator** | **Trainer Profile** |
 |:---:|:---:|
 | ![Battle](./screenshots/simulador-de-batalla.png) | ![Profile](./screenshots/perfil-entrenador.png) |
-| *Stat Comparison* | *User Profile & Stats* |
+| *Stat Comparison & Win Probability* | *User Stats & Collection Management* |
 
 ## 🚀 Getting Started
 
-This project is designed to run locally. Follow these steps to set it up:
+This project is designed to run locally for development and testing purposes.
 
 ### Prerequisites
 * Node.js (v18+)
 * PostgreSQL
-* npm or yarn
+* npm
 
 ### Installation
 
@@ -83,7 +85,7 @@ This project is designed to run locally. Follow these steps to set it up:
     ```bash
     cd pokedex-backend
     npm install
-    # Create a .env file with your DATABASE_URL
+    # Configure your .env file with DATABASE_URL
     npx prisma migrate dev
     npm run start:dev
     ```
@@ -97,10 +99,6 @@ This project is designed to run locally. Follow these steps to set it up:
 
 4.  **Access the App**
     Open `http://localhost:5173` in your browser.
-
-## 🤝 Contributing
-
-This is a personal portfolio project, but suggestions are welcome!
 
 ## 👤 Author
 
